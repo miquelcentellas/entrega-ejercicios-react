@@ -12,6 +12,10 @@ export default function Ejercicio3() {
     setInputValue("");
   };
 
+  const handleDelete = (indexToDelete) => {
+    setItems((prev) => prev.filter((_, index) => index !== indexToDelete));
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       handleAdd();
@@ -35,7 +39,15 @@ export default function Ejercicio3() {
 
       <ul>
         {items.map((item, index) => (
-          <li key={index}>{item}</li>
+          <li key={index}>
+            {item}
+            <button
+              style={{ margin: "5px", padding: "8px" }}
+              onClick={() => handleDelete(index)}
+            >
+              Eliminar
+            </button>
+          </li>
         ))}
       </ul>
     </div>
